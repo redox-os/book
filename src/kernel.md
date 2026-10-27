@@ -1,6 +1,6 @@
 # Redox kernel
 
-Redox OS kernel contains code for boot, context switching, CPU synchronization, and certain services that strictly require a privileged kernel. Efforts to make it minimal have been made, but these components can be moved to userspace even more if possible. 
+Redox OS kernel contains code for boot, context switching, CPU synchronization, and certain services that strictly require a privileged kernel. Efforts to make it minimal have been made, but parts of these components can be moved to userspace if performance is not greatly reduced. 
 
 ## Boot Initialization
 
@@ -34,7 +34,7 @@ Read [Scheduling](./scheduling.md) for more information about Context Scheduler.
 
 System calls (syscall) are the backbone of communication between Userspace Application with Kernel. There are no applications compiled without syscalls, as the kernel is responsible for managing multiple apps running in a secure way. To ensure applications use syscalls correctly, the Operating System is expected to maintain an [Application Binary Interface (ABI)](https://en.wikipedia.org/wiki/Application_binary_interface).
 
-Redox Kernel ABI is maintained in [redox-syscall crate](https://crates.io/crates/redox_syscall). There are [37 syscalls](https://docs.rs/redox_syscall/latest/syscall/number/index.html), and the crate has a convenient function wrapping the syscall into Rust functions. However, Redox syscall ABI is unstable and might be reduced or abstracted into other forms of IPC such as `/scheme`. Userspace apps and drivers are expected to use [libredox](https://crates.io/crates/libredox) that will route calls into relibc, which aims to be stabilized in the future.
+Redox Kernel ABI is maintained in [redox_syscall crate](https://crates.io/crates/redox_syscall). There are [37 syscalls](https://docs.rs/redox_syscall/latest/syscall/number/index.html), and the crate has a convenient function wrapping the syscall into Rust functions. However, Redox syscall ABI is unstable and might be reduced or abstracted into other forms of IPC such as `/scheme`. Userspace apps and drivers are expected to use [libredox](https://crates.io/crates/libredox) that will route calls into relibc, which aims to be stabilized in the future.
 
 Read [Communication](./communication.md) for more information about Syscall, Scheme, and other forms of communication.
 

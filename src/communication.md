@@ -36,7 +36,7 @@ Each program that accesses schemes can communicate using regular POSIX calls, bu
 
 Roughly, `libredox` is designed to be as close as possible to POSIX calls, which is what `relibc` will wrap into. Roughly the mapping rules for both [`redox-scheme::SchemeSync`](https://docs.rs/redox-scheme/latest/redox_scheme/scheme/trait.SchemeSync.html) and [`redox-scheme::SchemeAsync`](https://docs.rs/redox-scheme/latest/redox_scheme/scheme/trait.SchemeAsync.html) as follow:
 
-<!-- To update: Check https://docs.rs/libredox/0.2.0/libredox/call/index.html and SchemeSync/SchemeAsync above -->
+<!-- To update: Check https://docs.rs/libredox/latest/libredox/call/index.html and SchemeSync/SchemeAsync above -->
 
 - `open` and `openat` will call `SchemeSync::openat`
   - for `open`, the FD will be given from `SchemeSync::scheme_root`
@@ -47,8 +47,8 @@ Roughly, `libredox` is designed to be as close as possible to POSIX calls, which
   - in relibc, `readlink` is solved using `fpath` with `O_SYMLINK` so it returns the symlink path it points to
   - the `file` scheme (redoxfs) is the only exception to not return with a `/scheme` handle (because it's the default scheme).
   - `relpathat` is the newer equivalent to return a path relative to another file descriptor.
-- `fchown`, `fchown`, `getdents`, `fstat`, `fstatvfs`, `fsync`, `ftruncate`, `futimens`, `flinkat`,`frenameat`, `unlinkat` is processed from `STD_FS_CALL`
-  - in relibc, each equivalent function is translated to a single `STD_FS_CALL`
+- `fchown`, `fchown`, `getdents`, `fstat`, `fstatvfs`, `fsync`, `ftruncate`, `futimens`, `flinkat`,`frenameat`, and `unlinkat` are processed from `STD_FS_CALL`
+  - in relibc, each equivalent function is translated to a single `STD_FS_CALL` syscall
 - `fcntl` will call `fcntl` in addition to standard `fcntl` flags such as `CLOEXEC`
   - `fcntl` to do file locking (`flock`) is handled by `redox-scheme` implicitly
 - the event system (poll/epoll) will call `fsync` to check if there's new data to read or write to a particular FD
