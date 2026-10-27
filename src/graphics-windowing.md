@@ -16,15 +16,15 @@ The `ihdgd` driver supports mode setting in Tiger Lake GPUs and later.
 
 On Linux/BSDs, the kernel communication with GPU is done by the Linux DRM drivers (Direct Rendering Manager) and user-space applications use the `libdrm` library to access them, which Mesa3D drivers use to work (Mesa3D implements OpenGL/Vulkan drivers, DRM exposes the hardware interfaces).
 
-That said, in Redox a "Linux DRM driver" needs to be a user-space driver daemon which uses the system calls/schemes to communicate with the hardware.
+Redox also use/support the Linux DRM API but fully in userspace, and driver code is adapted to the microkernel architecture and written in Rust.
 
-Our windowing system (Orbital) support the user-space side of Linux DRM API (`libdrm` C library and Rust equivalent) to reduce user-space porting effort to use our GPU driver API.
+Our windowing system (Orbital) support Linux DRM API (`libdrm` C library and Rust equivalent) to reduce user-space porting effort.
 
-For software rendering we implemented a Redox backend in our Mesa3D [fork](https://gitlab.redox-os.org/redox-os/mesa)/[recipe](https://gitlab.redox-os.org/redox-os/cookbook/-/blob/master/recipes/mesa/recipe.toml) to use LLVMPipe.
+For software rendering we implemented a Redox backend in our Mesa3D [fork](https://gitlab.redox-os.org/redox-os/mesa)/[recipe](https://gitlab.redox-os.org/redox-os/cookbook/-/blob/master/recipes/mesa/recipe.toml) to use LLVMPipe/Lavapipe.
 
 ## Software Rendering
 
-As we don't support 2D/3D hardware acceleration yet, we use [LLVMpipe](https://docs.mesa3d.org/drivers/llvmpipe.html) to support OpenGL and Vulkan applications for CPU rendering.
+As we don't support 2D/3D hardware acceleration yet, we use [LLVMpipe/Lavapipe](https://docs.mesa3d.org/drivers/llvmpipe.html) to support OpenGL and Vulkan applications for CPU rendering.
 
 ## Orbital
 

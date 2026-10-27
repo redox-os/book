@@ -104,6 +104,6 @@
   - [Porting Case Study](./porting-case-study.md)
   - [Continuous Integration](./ci.md)
   - [Performance](./performance.md)
-  - [System Call Tracing](./syscall-debug.md)
+  - [Tracing](./syscall-debug.md)
   - [Quick Workflow](./quick-workflow.md)
   - [Questions and Feedback](./asking-questions.md)

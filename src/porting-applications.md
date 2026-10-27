@@ -181,7 +181,7 @@ Work-in-progress software ports goes to the `wip` category, be aware of the foll
 
 These TODOs improve the packagers cooperation and understanding.
 
-- `compile and test` - It means that your recipe may be fully or partially configured and with necessary dependencies.
+- `not compiled or tested` - It means that your recipe may be fully or partially configured and with necessary dependencies.
 - `missing script for x: insert-the-link-for-build-instructions-here` - It means that your recipe is lacking the cross-compilation script for some build system, where `x` is the build system name. After `:` you will insert the link for the build instructions of the application or library, it will help other packagers to create the script for you.
 - `missing dependencies: insert-the-link-for-required-dependencies-here` - It means that the `build.dependencies` or `package.dependencies` data types are incomplete.
 - `probably wrong script: insert-the-link-for-build-instructions-here` - It means that you don't know yet if your script is working.
@@ -236,6 +236,7 @@ insert your script here
 """
 [build]
 template = "build-system" # build.template data type
+compiler = "compiler" # build.compiler data type
 cargopath = "package-directory" # build.cargopath
 clearlocked = bool # build.clearlocked
 cargopackagesprefixed = bool # build.cargopackagesprefixed
@@ -311,7 +312,18 @@ dependencies = [
 - `source.same_as` : Insert the directory of other recipe to make a symbolic link to the `source` directory of other recipe, useful if you want modularity with synchronization
 - `source.script` : Data type used when you need to change the build system configuration (to regenerate the GNU Autotools configuration, for example)
 - `[build]` : Section for data types that manage the application compilation and packaging
-- `build.template` : Insert the application build system, read the [Templates](#templates) section for more details.
+- `build.template` : Insert the application build system, read the [Templates](#templates) section for more details. Values below:
+  - `cargo` : Cargo
+  - `cmake` : CMake
+  - `meson` : Meson
+  - `python` : Python pip
+  - `configure` : GNU Autotools
+  - `custom` : Enable `build.script` data type
+- `build.compiler` : Data type to choose the compiler, values below:
+  - `gcc` : GCC with LTO, default
+  - `clang` : LLVM Clang
+  - `gcc-no-lto` : GCC without LTO
+  - `clang-no-lto` : Clang without LTO
 - `build.cargopath` : Data type to set Cargo package directory path (when `Cargo.toml` is missing in repository/tarball root directory or when package is not declared in the root directory workspace)
 - `build.pyprojectpath` : Data type to set Python `pip` project directory
 - `build.legacysetup` : TODO
@@ -342,7 +354,7 @@ dependencies = [
 This is a recipe template for a quick porting workflow.
 
 ```toml
-#TODO compile and test
+#TODO: not compiled or tested
 [source]
 git = "repository-link"
 rev = "version-tag"
@@ -363,7 +375,7 @@ You can quickly copy and paste this template on each `recipe.toml`, that way you
 - If you don't need to pin a Git tag or commit hash for the latest stable release or last working commit, you can quickly remove the `rev` data type.
 - If the application doesn't need C, C++ or patched Rust dependencies, you can quickly remove the `dependencies = []` section.
 
-After the `#TODO` comment you will write your current porting status.
+After the `#TODO:` comment you will write your current porting status.
 
 ## Cookbook
 
@@ -682,6 +694,14 @@ Sometimes the application tarball or repository is lacking the `configure` scrip
 script = """
 autotools_recursive_regenerate
 """
+```
+
+Sometimes the Redox target is not recognized, use the following command to fix it.
+
+- Add the following code below the `[source]` section
+
+```toml
+script = "GNU_CONFIG_GET config.sub"
 ```
 
 ### CMake script

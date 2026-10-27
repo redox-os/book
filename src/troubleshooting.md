@@ -49,6 +49,8 @@ Read the [Debug Methods](#debug-methods) and [Boot](#boot) sections for more det
 
 - CPU acceleration (Linux KVM or Windows Hyper-V) may hide or trigger bugs because accelerated and emulated CPU virtualization have different timings that may change bug behavior, disable/enable them to verify if the bug still happen or is easier to reproduce (you can use the `kvm=no` option to disable Linux KVM in Redox build system, for example: `make qemu kvm=no` )
 
+- The Orbital mouse cursor don't stop to work if you are using VirtIO and Orbital hangs, due to being processed on host. Which may give a false positive
+
 ### Real Hardware
 
 - Test if your boot problem happens with live mode enabled and disabled, press the `L` key in the boot screen resolution menu to toggle
@@ -507,7 +509,7 @@ To disable the environment variables after boot run the `export *_LOG_LEVEL=OFF`
 
 - Use the `LD_DEBUG=all app-name` environment variable and value to show all called dynamically linked libraries on application execution and in what library a dynamically linked application crashed.
 
-- Disable the `no_trace` relibc feature flag (by removing it from the [default](https://gitlab.redox-os.org/redox-os/relibc/-/blob/7b9402783d6de31d3c749472027ce345aaff70fc/Cargo.toml#L82) feature group and run the `make rp.relibc` (if the application is dynamically linked) or `make crp.relibc,app-name` (if the application is statically linked) command to use it) and use the `RELIBC_LOG_LEVEL=trace app-name` environment variable and value to possibly show where a application error and panic (like if you get the `EINVAL` error where it shouldn't be) or hang happens, it's only useful for hangs if the current called function is completed to be shown in the log.
+- Disable the `no_trace` relibc feature flag (by removing it from the [default](https://gitlab.redox-os.org/redox-os/relibc/-/blob/7b9402783d6de31d3c749472027ce345aaff70fc/Cargo.toml#L82) feature group and run the `make rp.relibc` (if the application is dynamically linked) or `make crp.relibc,app-name` (if the application is statically linked) command to use it) and use the `RELIBC_LOG_LEVEL=trace app-name` environment variable and value to possibly show where a application error and panic (like if you get the `EINVAL` error where it shouldn't be) or hang happens. It's mostly useful for hangs but can also be for crashes, depending on type.
 
   - If the application is waiting for the last file descriptor shown in relibc log, run `cat /scheme/sys/iostat` for more details.
 
