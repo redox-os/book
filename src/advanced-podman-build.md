@@ -24,6 +24,8 @@ If you can't use the `podman_bootstrap.sh` script, you need to install at least:
 - Rust
 - libfuse 3.x (to build an image)
 - QEMU (to run the image)
+- virtiofsd (optional, to share directories with Redox, see [VirtIO-FS Shared Directories](./virtio-fs.md))
+- passt (optional, for the default network of `make ch`, see [Cloud Hypervisor](./cloud-hypervisor.md))
 
 You can attempt to install the necessary packages below.
 
