@@ -18,7 +18,7 @@ Redox build system is using **Rootless Podman**. **Podman** is used to avoid bug
     which curl || sudo apt-get install curl
     ```
 
- 2. Create a new directory and run `podman_bootstrap.sh` inside of it. This will clone the repository, install **Podman** and extra software such as **Rust**, **Git** and **QEMU**. It's a good practice to check the content of [the script](https://gitlab.redox-os.org/redox-os/redox/raw/master/podman_bootstrap.sh) before launching it.
+ 2. Create a new directory and run `podman_bootstrap.sh` inside of it. This will clone the repository, install **Podman** and extra software such as **Rust**, **Git**, **QEMU** and **virtiofsd** (to share directories with Redox). It's a good practice to check the content of [the script](https://gitlab.redox-os.org/redox-os/redox/raw/master/podman_bootstrap.sh) before launching it.
 
     ```sh
     mkdir -p ~/tryredox && cd $_
@@ -121,6 +121,28 @@ make qemu gpu=no
 If you want to capture the terminal output, read the [Debug Methods](./troubleshooting.md#debug-methods) section.
 
 > 💡 **Tip:** if you encounter problems running the virtual machine, try turning off various virtualization features with `make qemu kvm=no` or `make qemu iommu=no`. These same arguments can also be used with `build.sh`.
+
+#### Share a directory with Redox
+
+To access a directory of your computer inside of the virtual machine, use:
+
+```sh
+make qemu share=$HOME/shared
+# or
+make ch share=$HOME/shared # see below
+```
+
+The directory is available in Redox at `/scheme/virtio-fs.host`. Read the [VirtIO-FS Shared Directories](./virtio-fs.md) page for more information.
+
+#### Run Redox on Cloud Hypervisor
+
+To boot your image on [Cloud Hypervisor](https://www.cloudhypervisor.org/) instead of QEMU, with a serial console in your terminal, use:
+
+```sh
+make ch
+```
+
+The first run downloads Cloud Hypervisor and its firmware, you don't need to install them. Read the [Cloud Hypervisor](./cloud-hypervisor.md) page for the requirements and options.
 
 #### QEMU Tap For Network Testing
 

@@ -90,6 +90,8 @@
   - [Build System Reference](./build-system-reference.md)
   - [Advanced Podman Build](./advanced-podman-build.md)
   - [Advanced Native Build](./advanced-build.md)
+  - [VirtIO-FS Shared Directories](./virtio-fs.md)
+  - [Cloud Hypervisor](./cloud-hypervisor.md)
   - [Working with ARM64](./aarch64.md)
   - [Troubleshooting the Build](./troubleshooting.md)
   - [Build Process](./build-phases.md)

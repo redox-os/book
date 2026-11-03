@@ -167,7 +167,12 @@ bridge?=...
 gpu?=<no|vga|ramfb|multi|virtio|virtio-sdl|virtio-gl>
 uefi?=<yes|no>
 gdb?=<yes|nonblock|no>
+share?=<directory|tag=directory ...|redox>[:ro]
+share_tag?=<tag>
+share_sockdir?=<directory>
 ```
+
+The `share` options share host directories with Redox using VirtIO-FS, read the [VirtIO-FS Shared Directories](./virtio-fs.md) page for more information. They are used by both `make qemu` and `make ch`, the options of Cloud Hypervisor are described in the [Cloud Hypervisor](./cloud-hypervisor.md) page.
 
 ### Command Line
 

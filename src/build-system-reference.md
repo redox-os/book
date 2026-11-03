@@ -227,9 +227,18 @@ All recipe targets also support multiple recipe entries by separating each recip
 - `make qemu disk=cdrom` - Boot Redox from a virtual CD-ROM disk.
 - `make qemu kvm=no` - Start QEMU without the [Linux KVM](https://en.wikipedia.org/wiki/Kernel-based_Virtual_Machine) acceleration if it's not supported.
 - `make qemu iommu=yes` - Start QEMU with [IOMMU](https://en.wikipedia.org/wiki/Input-output_memory_management_unit) enabled.
+- `make qemu share=/path/to/directory` - Share a host directory with Redox using VirtIO-FS (it requires `virtiofsd` on the host), the directory is available at `/scheme/virtio-fs.host` inside of Redox. Add `:ro` to the end of the directory (`share=/path/to/directory:ro`) to make it read-only.
+- `make qemu share="tag1=/path/one tag2=/path/two"` - Share several host directories, each one is available at `/scheme/virtio-fs.<tag>`. Read the [VirtIO-FS Shared Directories](./virtio-fs.md) page for the rules and the troubleshooting.
+- `make qemu share=redox` - Share the build system directory itself, it is available at `/scheme/virtio-fs.redox` (it includes the running disk image, read the warning in the [VirtIO-FS Shared Directories](./virtio-fs.md) page). `share="redox=/path"` is a normal share with the tag `redox`.
 - `make qemu gdb=yes` - Start QEMU with the GDB configuration enabled, you need to run the `make rp.gdbserver` command before to install the GDB server in the Redox image (persist until the next image creation) or add the `gdbserver` recipe on your filesystem configuration (`gdbserver = {}`) to persist in new images, then run the `make gdb` command in another shell to connect the GDB processes.
 - `make gdb` - Connects the host system GDB to the GDB server (`gdbserver` recipe) running inside of Redox in QEMU.
 - `make qemu option1=value option2=value` - Cumulative QEMU options are supported.
+- `make ch` - Boot Redox in [Cloud Hypervisor](./cloud-hypervisor.md) (x86-64 only), with the serial console on the terminal and the network provided by `passt`. The first run downloads Cloud Hypervisor and its firmware to `build/cloud-hypervisor` directory.
+- `make ch-fetch` - Only download Cloud Hypervisor, `ch-remote` and the firmware, without building or starting anything.
+- `make ch share=/path/to/directory` - Boot Redox in Cloud Hypervisor and share host directories, the `share` option works the same as in `make qemu`.
+- `make ch net=tap` - Boot Redox in Cloud Hypervisor using the `redox0` tap device instead of `passt`. Use the `scripts/ch-tap-setup.sh` script in the build system to create the tap device.
+- `make ch net=no` - Boot Redox in Cloud Hypervisor without a network device.
+- `make ch-shutdown` - Stop the Cloud Hypervisor virtual machine, run it from another terminal.
 - `make virtualbox` - Boot Redox in VirtualBox, it requires the VirtualBox service to be running, run `systemctl status vboxdrv.service` to verify or `akmods; systemctl restart vboxdrv.service` to enable on systems using systemd.
 
 ## Environment Variables
