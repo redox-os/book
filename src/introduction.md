@@ -31,13 +31,10 @@ We have modest compatibility with [POSIX](https://en.wikipedia.org/wiki/POSIX), 
 
 We took and take inspiration from [Minix](http://www.minix3.org/), [seL4](https://sel4.systems/), [Plan 9](http://9p.io/plan9/index.html), [Linux](https://www.kernel.org/), [FreeBSD](https://freebsd.org), and [OpenBSD](https://openbsd.org). Redox aims to synthesize years of research and hard won experience into a system that feels modern and familiar.
 
-This book is written in such a way that you don't require any prior knowledge of Rust or OS development.
+This book is written in such a way that no prior knowledge of Rust or OS development is required.
 
 ### Origin Story
 
-Redox OS was created in 2015 with the goal to create the first advanced operating system written in Rust and to verify if low-level programming in Rust was possible, before the first stable version (1.0) of the Rust compiler. It started as an unikernel (without a hypervisor) and gathered the contributions of many Rust developers over the years.
+Redox OS was created in 2015 with the goal to create the first advanced operating system written in Rust, and to verify if low-level programming in Rust was possible, before the first stable version (1.0) of the Rust compiler. It started as an unikernel (without a hypervisor) and gathered the contributions of many Rust developers over the years.
 
-As the project progressed, Jeremy Soller decided that the operating system design should be focused on best stability and security.
-To achieve that, Redox was redesigned to adopt a microkernel architecture and a unified system resource API.
-
-Minix and Plan 9 were the main inspirations for the system design in the beginning.
+As the project progressed, Jeremy Soller decided that the operating system design should focus on stability and security. To achieve that, Redox was redesigned to adopt a microkernel architecture and a unified system resource API, with Minix and Plan 9 as its main inspirations.
