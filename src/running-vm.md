@@ -4,6 +4,7 @@
 - [QEMU Instructions](#qemu-instructions)
   - [Linux](#linux-1)
   - [Redox](#redox)
+  - [MacOS](#macos)
   - [Windows](#windows-1)
 
 ## Download the bootable images
