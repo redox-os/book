@@ -11,7 +11,7 @@ VirtIO-FS lets a Redox virtual machine access directories of the host system, wi
 - [Using The Shared Directories In Redox](#using-the-shared-directories-in-redox)
 - [Sharing Directories Without The Build System](#sharing-directories-without-the-build-system)
 - [Driver And Schemes](#driver-and-schemes)
-- [Selftests](#selftests)
+- [Test Suite](#test-suite)
 - [Troubleshooting](#troubleshooting)
 
 ## Overview
