@@ -13,6 +13,7 @@
   - [Comparing Redox to Other OSes](./how-redox-compares.md)
   - [Influences](./influences.md)
   - [Hardware Support](./hardware-support.md)
+  - [Hardware Compatibility Reports](./hw-reports.md)
   - [Important Programs](./important-programs.md)
   - [Side Projects](./side-projects.md)
 
