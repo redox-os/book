@@ -2,7 +2,11 @@
 
 Now that you are ready to contribute to Redox, read this page to guide you on how to contribute.
 
-**Don't ignore the [Important Rules and Notes](#important-rules-and-notes) section**
+This document will outline the basics of where to start if you wish to contribute to the project. There are many ways to help us out and and we appreciate all of them. We look forward to **your contribution!**
+
+- **Thank you for your interest in contributing to Redox!**
+- **Don't ignore the [Important Rules and Notes](#important-rules-and-notes) section**
+- **Please read this document until the end to not waste your and our time with unnecessary questions**
 
 Please follow our guidelines for [Using Redox GitLab](./using-redox-gitlab.md) and our [Best Practices](./best-practices.md).
 
@@ -10,14 +14,6 @@ If you are contributing to Redox, it's important to join us on [Chat](./chat.md)
 Merge Requests are only reviewed if you post a link in the MRs room on Chat.
 It's also important to join so you can align with our current efforts
 and avoid unnecessary work.
-
-# Contributing to Redox
-
-**Thank you for your interest in contributing to Redox!**
-
-This document will outline the basics of where to start if you wish to contribute to the project. There are many ways to help us out and and we appreciate all of them. We look forward to **your contribution!**
-
-**Please read this document until the end to not waste your and our time with unnecessary questions**
 
 ## Code Of Conduct
 
@@ -104,6 +100,7 @@ This section has important details to not waste your and our time with unnecessa
 - Comment out configuration or code while testing is better than removal, to remember the testing conditions and prevent mistakes from forgotten logic
 - Read the entire [Build System Reference](./build-system-reference.md) and [Developer FAQ](./developer-faq.md) pages
 - Make sure your build system is up-to-date, read the [Update The Build System](./build-system-reference.md#update-the-build-system) section if in doubt.
+- If you want to do advanced testing or debugging, read the [Testing](./testing-practices.md), [Troubleshooting The Build](./troubleshooting.md), and [Tracing](./syscall-debug.md) pages.
 - If you want to make local changes in recipe sources it's recommended to disable the automatic recipe source update, read [this](./configuration-settings.md#local-recipe-changes) section to learn how to this for one or multiple recipes and [this](./configuration-settings.md#cookbook-offline-mode) section for all recipes.
 - If you want to make changes to system components, drivers or RedoxFS, you need to manually update initfs, read [this](./coding-and-building.md#how-to-update-initfs) section to learn how to do that.
 - If some program can't build or work, something can be missing/hiding on [relibc](https://gitlab.redox-os.org/redox-os/relibc), like a POSIX/Linux function or bug.

@@ -62,7 +62,7 @@
 
 # Contributing
 
-- [Contributing](./contributing.md)
+- [How To Contribute](./contributing.md)
   - [Chat](./chat.md)
 
 - [Best practices and guidelines](./best-practices.md)

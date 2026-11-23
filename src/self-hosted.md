@@ -57,7 +57,7 @@ make r.sys
 sudo make i.sys
 ```
 
-Or install all packages defined from config:
+Or install all packages defined in filesystem configuration:
 
 ```sh
 sudo make install
