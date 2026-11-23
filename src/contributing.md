@@ -96,7 +96,7 @@ This section has important details to not waste your and our time with unnecessa
 - If you want to work on individual repositories without the Redox build system you need to use [Redoxer](https://gitlab.redox-os.org/redox-os/redoxer) because our toolchain is not fully upstreamed yet.
 - When creating a MR write a short title and explain your changes on description (if long enough to be necessary) in a easy way and what they fixed or/and improved, use a bullet item list if you did multiple changes that aren't explained in commit titles.
 - If you want to contribute to `relibc`, read its [CONTRIBUTING.md](https://gitlab.redox-os.org/redox-os/relibc/-/blob/master/CONTRIBUTING.md) document before.
-- **If you are moving Rust code to separated modules, don't apply changes above it (also Rust edition upgrades or Cargo formatting) because the move to modules hide Git diff and may also hide bugs or regressions (Git blame per line doesn't work). Use separated MRs for module code move and changes above the migration.**
+- **If you are moving code to separated files (modules) to improve readability/understanding, don't apply changes above it (also Rust edition upgrades or Cargo formatting) because the move to modules hide Git diff and may also hide bugs or regressions (Git blame per line doesn't work). Use separated MRs for module code move and changes above the migration.**
 
 ## Development Recommendations and Tips
 
