@@ -17,17 +17,17 @@ The following reports may represent the current Redox compatibility level (done 
 
 ### Recommended
 
-| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Architecture** | **Motherboard Firmware** | **Report** |
-|------------|-----------|-------------------|----------------|-------------|----------------------|--------------------------|------------|
+| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Arch** | **UEFI, BIOS, or Other?** | **Report** |
+|------------|-----------|-------------------|----------------|-------------|--------------|---------------------------|------------|
 
 ### Booting
 
-| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Architecture** | **Motherboard Firmware** | **Report** |
-|------------|-----------|-------------------|----------------|-------------|----------------------|--------------------------|------------|
+| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Arch** | **UEFI, BIOS, or Other?** | **Report** |
+|------------|-----------|-------------------|----------------|-------------|--------------|---------------------------|------------|
 | ASUS | PRIME B350M-E (custom) | 0.10.0 (alpha) | 2024-09-20 | desktop | x86-64 | UEFI | Partial support for the PS/2 keyboard, PS/2 mouse is broken |
 | ASUS | Vivobook 15 OLED (M1503Q) | 0.10.0 (alpha) | 2025-08-04 | desktop | x86-64 | UEFI | Boots to Orbital, touchpad and usb do not work, cannot connect to the internet, right maximum display resolution 2880x1620 |
 | Dell | XPS L502X | 0.10.0 (alpha) | 2026-05-01 | desktop | x86-64 | BIOS | Does not find the bootloader without patching the partition type byte to FAT32 (LBA), Boots to orbital with the patch in live mode, The entire system freezes after the orblogin screen appears unless recompiling the kernel without ACPI support, almost everything works out of box when using the kernel without ACPI, except the touchpad scrolling, WiFi and Intel graphics |
-| HP | EliteBook Folio 9480M | 0.10.0 (alpha) | 2025-11-04 | desktop | x86-64 | UEFI | Boots to Orbital, touchpad and usb work, cannot connect to the Internet, install failed, right maximum display resolution 1600x900
+| HP | EliteBook Folio 9480M | 0.10.0 (alpha) | 2025-11-04 | desktop | x86-64 | UEFI | Boots to Orbital, touchpad and usb work, cannot connect to the Internet, installation failed, right maximum display resolution 1600x900
 | Lenovo | Thinkbook 14 Gen 2 ARE (AMD Ryzen Edition) Laptop | 0.10.0 (alpha) | 2026-05-02 | desktop | x86-64 | UEFI | Boots to Orbital, but trackpad and USB mouse doesn't work so unable to test further |
 | Lenovo | Yoga S730-13IWL | 0.10.0 (alpha) | 2024-11-09 | desktop | x86-64 | UEFI | Boots to Orbital, No trackpad or USB mouse input support |
 | Lenovo | Ideapad 710S-13IKB | 0.10.0 (alpha) | 2026-02-12 | demo | x86-64 | UEFI | Boots to Orbital, No trackpad or USB mouse input support |
@@ -35,8 +35,8 @@ The following reports may represent the current Redox compatibility level (done 
 
 ### Broken
 
-| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Architecture** | **Motherboard Firmware** | **Report** |
-|------------|-----------|-------------------|----------------|-------------|----------------------|--------------------------|------------|
+| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Arch** | **UEFI, BIOS, or Other?** | **Report** |
+|------------|-----------|-------------------|----------------|-------------|--------------|---------------------------|------------|
 | Apple | Mac Mini (Late 2012, Quad Core) | 0.10.0 (alpha) | 2026-05-02 | desktop | x86-64 | EFI | Hangs after selecting boot device from boot menu, EFI 1.1 incompatibility? |
 | Asrock (Custom) | X570 Phantom Gaming 4 (Ryzen 3600) | 0.10.0 (alpha) | | 2026-05-02 | desktop | x86-64 | UEFI | Not recognised as a UEFI boot disk, have to boot in CSM mode. Bootloader fails with a panic |
 | Framework | Laptop 16 (AMD Ryzen 7040 Series) | 0.10.0 (alpha) | 2026-3-29 | desktop, demo | x86-64 | UEFI | Crash due to unimplemented acpi function, see [jackpot51/acpi #3](https://github.com/jackpot51/acpi/pull/3) on GitHub |
@@ -54,16 +54,16 @@ The following reports may not represent the current Redox compatibility level (d
 
 ### Recommended
 
-| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Architecture** | **Motherboard Firmware** | **Report** |
-|------------|-----------|-------------------|----------------|-------------|----------------------|--------------------------|------------|
+| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Arch** | **UEFI, BIOS, or Other?** | **Report** |
+|------------|-----------|-------------------|----------------|-------------|--------------|---------------------------|------------|
 | Lenovo | IdeaPad Y510P | 0.8.0 | 2022-11-11 | desktop | x86-64 | BIOS, UEFI | Boots to Orbital |
 | System76 | Galago Pro (galp5) | 0.8.0 | 2022-11-11 | desktop | x86-64 | UEFI | Boots to Orbital |
 | System76 | Lemur Pro (lemp9) | 0.8.0 | 2022-11-11 | desktop | x86-64 | UEFI | Boots to Orbital |
 
 ### Booting
 
-| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Architecture** | **Motherboard Firmware** | **Report** |
-|------------|-----------|-------------------|----------------|-------------|----------------------|--------------------------|------------|
+| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Arch** | **UEFI, BIOS, or Other?** | **Report** |
+|------------|-----------|-------------------|----------------|-------------|--------------|---------------------------|------------|
 | ASUS | Eee PC 900 | 0.8.0 | 2022-11-11 | desktop | i686 | BIOS | Boots to Orbital, No ethernet driver, Correct video mode not offered (firmware issue) |
 | ASUS | ROG g55vw | 0.8.0 | 2023-11-11 | desktop | x86-64 | BIOS | Boots to Orbital, UEFI panic in SETUP |
 | ASUS | X554L | 0.8.0 | 2022-11-11 | desktop | x86-64 | BIOS | Boots to Orbital, No audio, HDA driver cannot find output pins |
@@ -78,8 +78,8 @@ The following reports may not represent the current Redox compatibility level (d
 
 ### Broken
 
-| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Architecture** | **Motherboard Firmware** | **Report** |
-|------------|-----------|-------------------|----------------|-------------|----------------------|--------------------------|------------|
+| **Vendor** | **Model** | **Redox Version** | **Image Date** | **Variant** | **CPU Arch** | **UEFI, BIOS, or Other?** | **Report** |
+|------------|-----------|-------------------|----------------|-------------|--------------|---------------------------|------------|
 | ASUS | PN41 | 0.8.0 | 2024-05-30 | server | x86-64 | Unknown | Aborts after panic in xhcid |
 | BEELINK | U59 | 0.8.0 | 2024-05-30 | server | x86-64 | Unknown | Aborts after panic in xhcid |
 | HP | EliteBook 2570p | 0.8.0 | 2022-11-23 | demo | x86-64 | BIOS (CSM mode?) | Gets to resolution selection, Fails assert in `src/os/bios/mod.rs:77` after selecting resolution |
