@@ -3,7 +3,7 @@
 This document tracks the current hardware compatibility of Redox OS.
 
 - [Recent Reports](#recent-reports)
-- [Old Reports](#old-reports)
+- [Older Reports](#older-reports)
 - [Why are hardware reports needed?](#why-are-hardware-reports-needed)
 - [What if my computer is customized?](#what-if-my-computer-is-customized)
 - [Status](#status)
@@ -13,7 +13,7 @@ This document tracks the current hardware compatibility of Redox OS.
 
 ## Recent Reports
 
-The following reports may represent the current Redox compatibility level (done in 0.10.0 release alpha phase or after).
+The following reports may represent the current Redox compatibility level.
 
 ### Recommended
 
@@ -48,9 +48,9 @@ The following reports may represent the current Redox compatibility level (done 
 | Unbranded | VIA C3 CPU | 0.10.0 (alpha) | 2026-01-25 | desktop | i586 | BIOS | Some kernel messages displayed, then locks up |
 | XMG (Schenker) | Apex 17 (M21) | 0.10.0 (alpha) | 2024-09-30 | demo, server | x86-64 | UEFI | After selecting resolution, (release) repeats `...::interrupt::irq::ERROR -- Local apic internal error: ESR=0x40` a few times before it freezes; (daily) really slowly prints statements from `...::rmm::INFO` before it abruptly aborts |
 
-## Old Reports
+## Older Reports
 
-The following reports may not represent the current Redox compatibility level (done in 0.10.0 (alpha) release or before).
+The following reports may not represent the current Redox compatibility level.
 
 ### Recommended
 
