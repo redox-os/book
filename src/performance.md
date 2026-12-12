@@ -4,6 +4,7 @@
 - [Profiling](#profiling)
   - [Kernel](#kernel)
 - [Compare Performance Difference Between Commits](#compare-performance-difference-between-commits)
+- [Memory Allocation Analysis](#memory-allocation-analysis)
 
 ## Benchmarks
 
@@ -15,7 +16,7 @@ This section contain commands for system benchmark.
 dd bs=1M count=1024 if=/scheme/zero | sha256sum
 ```
 
-- RAM performance
+- DRAM performance
 
 ```sh
 dd bs=1M count=1024 if=/scheme/zero of=/scheme/null
@@ -199,3 +200,23 @@ acid ACID_BENCH_OUTPUT=acid.txt
 5. Run `make acid-output` and `make compare-acid-output`
 
 The comparison data is stored at: `build/$ARCH/$CONFIG_NAME/acid-output` (newer) and `build/$ARCH/$CONFIG_NAME/acid-output.old` (older)
+
+## Memory Allocation Analysis
+
+The `/scheme/sys/memstat` resource can be used to analyze all system and application memory allocations to ease memory leak investigation and also find memory page space usage optimization opportunities, similar to `/proc/xxx/maps` resource in Linux.
+
+The `PHYS_RSS` is determined from checking if physical pages are available on each page. Large programs like WebKit often do large allocation ahead so the `/scheme/sys/context` information don't look accurate to them. 
+
+You can see a output example below:
+
+```
+user:~$ cat /scheme/sys/memstat
+PID    BASE                              VIRT_SIZE  PHYS_RSS   TYPE             SCHEME   PATH
+1      0000000000001000:0000000000015000 80.0 KB    80.0 KB    Allocated        -        -
+1      0000000000400000:00000000004A5000 660 KB     660 KB     Allocated        -        -
+1      00000000004A5000:00000000004B3000 56.0 KB    56.0 KB    Allocated        -        -
+1      00007FFFFFF00000:0000800000000000 1024 KB    80.0 KB    Allocated        -        -
+2      0000000000001000:000000000021B000 2.10 MB    172 KB     Allocated        -        -
+2      000000000021B000:000000000021C000 4.00 KB    4.00 KB    AllocShared      -        -
+2      000000000021C000:000000000021D000 4.00 KB    4.00 KB    AllocShared      -        -
+```

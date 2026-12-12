@@ -26,9 +26,9 @@ The following section explain how well supported an operating system support wil
 | Redox OS | Experimental[^4] | Supported |
 
 [^1]: MacOS native build cannot work. See [workarounds](./advanced-build.md#macos-users)
-[^2]: Windows require WSL 2, which then depends on the WSL operating system
+[^2]: Windows require WSL 2 (Windows 11), QEMU or VirtualBox to use Linux
 [^3]: It may work, but the `native_bootstrap` script does not support it. We welcome contribution!
-[^4]: See [Self hosted development](./self-hosted.md)
+[^4]: See [Self-hosted development](./self-hosted.md) page
 
 If you encounter a weird or difficult-to-fix problem, test the [Podman Build](./podman-build.md) to determine if the problem occurs there as well.
 

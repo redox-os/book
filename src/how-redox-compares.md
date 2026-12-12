@@ -8,7 +8,7 @@ The Redox userspace API is Unix-like. For example, we have the `open`, `pipe`, `
 
 However, Redox does not necessarily implement them as system calls directly. Much of the machinery for these functions (typically the [man(2)](https://en.wikipedia.org/wiki/Man_page#Manual_sections) functions) is provided in userspace through an interface library, `relibc`.
 
-For example, the `open` POSIX function is called `SYS_OPEN` on relibc.
+For example, the `open` POSIX function is called `SYS_OPEN` on [relibc](https://gitlab.redox-os.org/redox-os/relibc).
 
 ## "Everything is a File"
 
