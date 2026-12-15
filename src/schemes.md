@@ -1,5 +1,7 @@
 # Schemes
 
+<!-- TODO: As mentioned by communication.md, this section should explain the contract of each scheme in more detail, especially with upcoming capabilies -->
+
 The **scheme**, which takes its name from [URI schemes](https://en.wikipedia.org/wiki/List_of_URI_schemes), identifies the type of resource,
 and identifies the manager daemon responsible for that resource.
 
