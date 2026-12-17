@@ -558,11 +558,9 @@ The log contain the following information:
 
   - The offset of the library can be outbound (like beyond the library size) then it mean the code might be generated on-the-fly (JIT) or (very unlikely) obscured by ASLR or having frame pointer disabled by whoever compiles it.
 
-- If the offset function name is not mangled, the program crashed on private functions and was not loaded with debug symbols (`LD_DEBUG=symbols`) or they were stripped. Neither `procmgr` or `relibc` were programmed to read a ELF file while crashing (due to soundness and security reasons).
+  - If the offset function name is not mangled, the program crashed on private functions and was not loaded with debug symbols (`LD_DEBUG=symbols`) or they were stripped. Neither `procmgr` or `relibc` were programmed to read a ELF file while crashing (due to soundness and security reasons).
 
-- You can get the function name using the `addr2line` tool even if the symbol name was not loaded, assuming your library or application is unstripped.
-
-- You can also use the `objdump` tool to view the Assembly code around the crashed code, but generally this should be paired with a kernel registers dump to be useful.
+  - You can get the function name using the `addr2line` tool even if the symbol name was not loaded, assuming your library or application is unstripped.
 
 #### Tips
 
@@ -571,6 +569,8 @@ The log contain the following information:
 - If the tested system component, library or application are running in real hardware, the usage of packages and daily images built by the Redox package server (remote/pre-built packages) is highly recommended to ease the debugging from other developers, and also update packages diligently to match current package state. Then if a crash happen, run the `pkg info package-name` command, if the package hash matches the current remote package file in Redox package server, debugging that crash will be way easier (as whoever debugging that also happen to get the same binary to inspect).
 
 - Use [rustfilt](https://crates.io/crates/rustfilt) to demangle symbols, a [web-based version](https://cxxfilt.com/) is also available
+
+- You can also use the `objdump` tool to view the Assembly code around the crashed code, but generally this should be paired with a kernel registers dump to be useful.
 
 #### Examples
 
