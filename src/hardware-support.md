@@ -8,17 +8,16 @@ Have a look at the [HARDWARE.md](https://gitlab.redox-os.org/redox-os/redox/-/bl
 
 The following requirements are mandatory to make Redox work, non-x86 CPUs have equivalents for them.
 
-- [MMU](https://en.wikipedia.org/wiki/Memory_management_unit) : Introduced by the Intel 8086 CPU line in 1978 and present in all CPUs since then
-- [FPU](https://en.wikipedia.org/wiki/Floating-point_unit) : Introduced by the Intel 8087 coprocessor in 1980 for the Intel 8086 CPU line and present in almost all CPUs since then
+- A CPU that is not a [microcontroller](https://en.wikipedia.org/wiki/Microcontroller)
 - FXSAVE extension or non-x86 CPU equivalent
 - [Page Size Extension](https://en.wikipedia.org/wiki/Page_Size_Extension) or non-x86 CPU equivalent
 - Paging global extension or non-x86 CPU equivalent
 
 ## I have a low-end computer, would Redox work on it?
 
-A CPU is the most complex machine of the world: even the oldest processors are powerful for some tasks but not for others.
+A CPU is the most complex machine of the world, even the oldest processors are powerful for some tasks but not for others.
 
-The main problem with old computers is the amount of DRAM memory available (they were sold in a era where RAM chips were expensive) and the lack of SSE/AVX extensions (programs use them to speed up the algorithms). Because of this some modern programs may not work or require a lot of RAM to perform complex tasks.
+The main problem with modern programs in old computers is the amount of DRAM memory available and supported by the CPU memory controller (they were sold in a era where DRAM chips were very expensive) and the lack of SSE/AVX extensions (modern programs use them to speed up the algorithms). Because of this some modern programs may not work (if a SIMD compatibility layer is not used) or require a lot of RAM to perform complex tasks, but how much memory Redox and programs will use depends on multi-threading usage (single-threading uses much less memory), quantity of CPU cores (more cores uses more memory) and hardware performance (slower hardware have higher buffers/cache size to achieve high performance, they can be reduced or disabled to free memory in detriment of performance).
 
 Redox itself will work normally if the CPU architecture is supported by the system, but the performance and stability may vary per program.
 

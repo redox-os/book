@@ -13,6 +13,7 @@
   - [Comparing Redox to Other OSes](./how-redox-compares.md)
   - [Influences](./influences.md)
   - [Hardware Support](./hardware-support.md)
+  - [Hardware Compatibility Reports](./hw-reports.md)
   - [Important Programs](./important-programs.md)
   - [Side Projects](./side-projects.md)
 
@@ -61,7 +62,7 @@
 
 # Contributing
 
-- [Contributing](./contributing.md)
+- [How To Contribute](./contributing.md)
   - [Chat](./chat.md)
 
 - [Best practices and guidelines](./best-practices.md)
@@ -90,6 +91,8 @@
   - [Build System Reference](./build-system-reference.md)
   - [Advanced Podman Build](./advanced-podman-build.md)
   - [Advanced Native Build](./advanced-build.md)
+  - [VirtIO-FS Shared Directories](./virtio-fs.md)
+  - [Cloud Hypervisor](./cloud-hypervisor.md)
   - [Working with ARM64](./aarch64.md)
   - [Troubleshooting the Build](./troubleshooting.md)
   - [Build Process](./build-phases.md)
@@ -104,6 +107,6 @@
   - [Porting Case Study](./porting-case-study.md)
   - [Continuous Integration](./ci.md)
   - [Performance](./performance.md)
-  - [System Call Tracing](./syscall-debug.md)
+  - [Tracing](./syscall-debug.md)
   - [Quick Workflow](./quick-workflow.md)
   - [Questions and Feedback](./asking-questions.md)

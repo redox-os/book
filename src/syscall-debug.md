@@ -1,10 +1,23 @@
-# System Call Tracing
+# Tracing
+
+(They should be used together with the methods described in [Debug Methods](./troubleshooting.md#debug-methods) section)
+
+- [relibc](#relibc)
+- [Kernel](#kernel)
+
+## relibc
+
+You can use `relibc` tracing to know what file descriptor resources and system function parameters programs are using, its debugging power is similar to `strace` tool.
+
+To enable: disable the `no_trace` relibc feature flag (by removing it from the [default](https://gitlab.redox-os.org/redox-os/relibc/-/blob/7b9402783d6de31d3c749472027ce345aaff70fc/Cargo.toml#L82) feature group and run the `make rp.relibc` (if the application is dynamically linked) or `make crp.relibc,app-name` (if the application is statically linked) command to use it) and use the `RELIBC_LOG_LEVEL=trace app-name` environment variable and value to possibly show where a application error and panic (like if you get the `EINVAL` error where it shouldn't be) or hang happens. It's mostly useful for hangs but can also be for crashes, depending on type.
+
+## Kernel
 
 If you want to monitor what system calls are being made by a program, to investigate behavior, bugs or performance, there is a mechanism set up to do this.
 
 You will learn how to configure the kernel to print a trace of system calls.
 
-## Modifying the Kernel
+### Modifying the Kernel
 
 You will be modifying the kernel, but you won't be making extensive changes, so you don't need to bother with GitLab stuff, unless you intend to do this frequently. This description assumes you will look after that yourself.
 
@@ -20,7 +33,7 @@ Once you have fetched the kernel source into its "source" directory, you should 
 # git = "https://gitlab.redox-os.org/redox-os/kernel.git"
 ```
 
-## feature "syscall_debug"
+### feature "syscall_debug"
 
 In order to configure printing out of system calls, you will need to enable the feature "syscall_debug" for the kernel.
 
@@ -38,7 +51,7 @@ default = [
 ]
 ```
 
-## Modify the "debug.rs" file
+### Modify the "debug.rs" file
 
 The file `src/syscall/debug.rs` contains the code to print out the system calls that match a particular set of conditions.
 
@@ -79,7 +92,7 @@ A message will be printed at the start of the system call, and a message will be
 
 (A flag is set so the kernel knows to print the result.)
 
-## Building The Changes
+### Building The Changes
 
 To include these changes in your Redox image, run the following command:
 
@@ -93,7 +106,7 @@ Or (if the above doesn't work)
 make r.kernel image
 ```
 
-## Where Do The Messages Go
+### Where Do The Messages Go
 
 The kernel will print the messages on the console, if you are running `make qemu` the messages will appear in that terminal.
 

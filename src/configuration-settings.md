@@ -105,6 +105,8 @@ Each Cookbook configuration defaults to environment variables:
 | `COOKBOOK_CLEAN_BUILD`  | `COOKBOOK_CLEAN_BUILD=true`  | Clean build directory before build     |
 | `COOKBOOK_COMPRESSED`   | `COOKBOOK_COMPRESSED=true`   | Override package compression           |
 | `COOKBOOK_WEB`          | `COOKBOOK_WEB=true`          | Override web content generation        |
+| `REDOXER_USE_CLANG`     | `REDOXER_USE_CLANG=true`     | Use Clang as the default compiler      |
+| `REDOXER_USE_LTO`       | `REDOXER_USE_LTO=true`       | Enable LTO compilation by default      |
 
 > 📝 **Note:** `REPO_OFFLINE=1` and `REPO_NONSTOP=1` are the recommended ways to set options instead of `export COOKBOOK_OFFLINE=true` and `export COOKBOOK_NONSTOP=true`
 > 💡 **Tip:** Running Cookbook with `CI=1 COOKBOOK_LOGS=true COOKBOOK_VERBOSE=false` will hide successful build logs in the terminal
@@ -165,7 +167,12 @@ bridge?=...
 gpu?=<no|vga|ramfb|multi|virtio|virtio-sdl|virtio-gl>
 uefi?=<yes|no>
 gdb?=<yes|nonblock|no>
+share?=<directory|tag=directory ...|redox>[:ro]
+share_tag?=<tag>
+share_sockdir?=<directory>
 ```
+
+The `share` options share host directories with Redox using VirtIO-FS, read the [VirtIO-FS Shared Directories](./virtio-fs.md) page for more information. They are used by both `make qemu` and `make ch`, the options of Cloud Hypervisor are described in the [Cloud Hypervisor](./cloud-hypervisor.md) page.
 
 ### Command Line
 

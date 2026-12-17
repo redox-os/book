@@ -11,6 +11,7 @@ The [General FAQ](https://www.redox-os.org/faq/) have questions and answers of/f
     - [Why Redox prefer to port software from source instead of binary compatibility?](#why-redox-prefer-to-port-software-from-source-instead-of-binary-compatibility)
     - [When relibc ABI breaks?](#when-relibc-abi-breaks)
     - [What are the CPU requirements of Redox?](#what-are-the-cpu-requirements-of-redox)
+    - [Why Redox have its own build system?](#why-redox-have-its-own-build-system)
     - [How can I port a program?](#how-can-i-port-a-program)
     - [How can I write a driver?](#how-can-i-write-a-driver)
     - [How can I debug?](#how-can-i-debug)
@@ -94,11 +95,10 @@ These are the cases where unsafe Rust is mandatory:
 
 - Implementing a foreign function interface (FFI) (for example the relibc API)
 - Working with system calls directly (you should use `libredox`, `relibc` or Rust `libstd` library instead of `redox_syscall`)
-- Creating or managing processes and threads
 - Working with memory mapping and stack allocation
 - Working with hardware devices
 
-It is an important goal for Redox to minimize the amount of `unsafe` declared Rust code. If you want to use unsafe Rust code on Redox anywhere other than interfacing with system calls, ask for Jeremy Soller's approval before.
+It is an important goal for Redox to minimize the amount of `unsafe` declared Rust code.
 
 Unsafe Rust still has most of the compiler verification and allows some safe Rust syntax usage, thus it is still more safe than C and C++.
 
@@ -113,7 +113,7 @@ Read the following pages to learn more about Unsafe Rust:
 
 Sometimes required or preferred for accessing hardware, or for carefully optimized hot spots.
 
-Reasons to use Assembly instead of Rust:
+Reasons to use Assembly instead of a higher level programming language:
 
 - Deal with low-level things (those that can't be handled by Rust)
 - Writing constant time algorithms for cryptography
@@ -139,7 +139,7 @@ Read some of the reasons below:
 
 ### Why Redox prefer to port software from source instead of binary compatibility?
 
-Ports using POSIX/Linux source compatibility require much less effort, are easier and have less maintenace cost than supporting BSD (BSD libc and kernel ABIs) or Linux (glibc/musl and kernel ABIs) binary compatibility (which would increase API complexity and feature sets and make them mandatory).
+Ports using POSIX/Linux source compatibility require much less effort, are easier and have less maintenance cost than supporting BSD (BSD libc and kernel ABIs) or Linux (glibc/musl and kernel ABIs) binary compatibility (which would increase API complexity and feature sets and make them mandatory).
 
 - glibc = GNU C Standard Library, with some POSIX APIs
 - BSD libc = BSD C Standard Library, with some POSIX APIs
@@ -173,6 +173,12 @@ When statically linked, the kernel ABI can't break.
 ### What are the CPU requirements of Redox?
 
 Read [this](./hardware-support.md#cpu-requirements) section.
+
+### Why Redox have its own build system?
+
+The Redox build system (mostly Cookbook) was created to be fully adapted to easy/fast Redox development, cross-compilation and porting. Not easily or not available in other build systems.
+
+There's a minimal variant of the build system (Redoxer) focused on quick system/application/CI testing without complex C/C++ dependency, QEMU and development configuration.
 
 ### How can I port a program?
 
@@ -553,11 +559,11 @@ Read the [Anonymous Commits](./coding-and-building.md#anonymous-commits) section
 Read the following pages:
 
 - [Literate programming](./literate-programming.md)
-- [Writting Documentation Correctly](./writing-docs-correctly.md)
+- [Writing Documentation Correctly](./writing-docs-correctly.md)
 
 ### How can I write book documentation properly?
 
-**Read the entire book before writing new documentation and submiting MRs to avoid information duplication**
+**Read the entire book before writing new documentation and submitting MRs to avoid information duplication**
 
 - Only add work-in-progress information if really necessary, as it may unnecessarily increase maintenance cost
 - Don't use informal grammar abbreviations such as "config" (except technical terms such as "CPU")

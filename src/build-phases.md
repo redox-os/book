@@ -96,6 +96,7 @@ If the `build/$ARCH/$CONFIG/repo.tag` file is up to date, it won't do anything. 
 - It checks for pending changes, if found, it will trigger `make rebuild`.
 - It checks the existence of the QEMU image, if not available, it will works like `make image`.
 - A command with custom arguments is passed to QEMU to boot Redox without problems.
+- If the `share` option is used, one `virtiofsd` process is started for each shared directory before QEMU, and they are stopped when QEMU exits (see [VirtIO-FS Shared Directories](./virtio-fs.md)). The `make ch` command does the same for Cloud Hypervisor.
 - The QEMU window is shown with a menu to choose the resolution.
 - The bootloader does a bootstrap of the kernel, the kernel starts the init, the init starts the user-space daemons and Orbital.
 - The Orbital login screen appears.

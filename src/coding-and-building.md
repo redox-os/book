@@ -540,6 +540,8 @@ cat > mylog.log << EOF
 
 If your file is large, or non-ASCII, or you have many files to copy, you can use the process described in the [Insert Files On QEMU Image](#insert-files-on-qemu-image) section. However, there's a risk of data corruption.
 
+> **Tip:** A safer way to exchange many or large files is to share a host directory with [VirtIO-FS](./virtio-fs.md), it doesn't need to mount the image.
+
 Files that you create while running QEMU remain in the Redox image, while you don't rebuild the image (the same applies to files that you add in the Redox image).
 
 Make sure you are **not running QEMU** and run the `make mount` command. You can now use your file manager to navigate to `build/x86_64/my-config/filesystem`. Copy your files into or out of the Redox filesystem as required. Make sure to exit your file browser window, and run `make unmount` before running `make qemu`

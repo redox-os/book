@@ -58,6 +58,7 @@ Redox creates user-space schemes during initialization, starting various daemon-
 | logging | [ramfs](https://gitlab.redox-os.org/redox-os/base/-/tree/main/ramfs?ref_type=heads) | Error logging scheme, using an in-memory temporary filesystem |
 | initfs | [bootstrap](https://gitlab.redox-os.org/redox-os/base/-/tree/main/bootstrap?ref_type=heads) | Startup filesystem |
 | file | [redoxfs](https://gitlab.redox-os.org/redox-os/redoxfs) | Main filesystem |
+| virtio-fs.{tag} | [virtio-fsd](https://gitlab.redox-os.org/redox-os/base/-/tree/main/drivers/storage/virtio-fsd?ref_type=heads) | [VirtIO-FS](./virtio-fs.md) driver, one scheme for each directory shared by the host |
 | network | e1000d, rtl8168d | Link-level network send/receive |
 | ip | [smolnetd](https://gitlab.redox-os.org/redox-os/base/-/blob/main/netstack/src/scheme/ip.rs?ref_type=heads) | Raw IP packet send/receive |
 | tcp | [smolnetd](https://gitlab.redox-os.org/redox-os/base/-/blob/main/netstack/src/scheme/tcp.rs?ref_type=heads) | TCP sockets |
@@ -114,6 +115,7 @@ This section has all Redox schemes in a list format to improve organization, coo
 - logging
 - initfs
 - file
+- virtio-fs.{tag}
 - network
 - ip
 - tcp
