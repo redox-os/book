@@ -1,4 +1,4 @@
-# Application Porting
+# Advanced Recipe Usage
 
 The [Including Applications in Redox](./including-programs.md) page gives an example to port/modify a pure Rust application, in this page we explain the advanced way to port pure Rust applications, mixed Rust applications (Rust and C/C++ libraries, for example), C/C++ applications and others.
 
@@ -8,20 +8,11 @@ The [Including Applications in Redox](./including-programs.md) page gives an exa
 - [Packaging Policy](#packaging-policy)
 - [Testing Area](#testing-area)
 - [Recipe](#recipe)
-    - [Configuration Example](#configuration-example)
+    - [Advanced Recipe Configuration Example](#advanced-recipe-configuration-example)
     - [Sections and Data Types](#sections-and-data-types)
     - [Quick Recipe Template](#quick-recipe-template)
-- [Cookbook](#cookbook)
-    - [Cross Compiler](#cross-compiler)
-    - [Cross Compilation](#cross-compilation)
     - [Templates](#templates)
-    - [Meta-packages](#meta-packages)
-- [Cookbook - Custom Template](#cookbook-custom-template)
     - [Functions](#functions)
-    - [Environment Variables](#environment-variables)
-        - [Quick Template](#quick-template)
-    - [Packaging Behavior](#packaging-behavior)
-    - [Dynamically Linked applications](#dynamically-linked-applications)
     - [GNU Make script](#gnu-make-script)
     - [GNU Autotools script](#gnu-autotools-script)
     - [CMake script](#cmake-script)
@@ -193,29 +184,11 @@ Other TODOs are specific and won't be covered on this list.
 
 ## Recipe
 
-A recipe is how we call a software port on Redox, this section explains the recipe configuration and details to consider.
+Read [this](./build-system-reference.md#the-recipe) section to know what a recipe is and their simple usage.
 
-Create a directory at `recipes/application-category` with a file named as `recipe.toml` inside, we will modify this file to fit the application's needs.
+### Advanced Recipe Configuration Example
 
-- Recipe creation from terminal with GNU Nano:
-
-```sh
-cd ~/tryredox/redox
-```
-
-```sh
-mkdir recipes/application-category/application-name
-```
-
-```sh
-nano recipes/application-category/application-name/recipe.toml
-```
-
-### Configuration Example
-
-The recipe configuration (`recipe.toml`) example below contains all supported recipe options. Adapt for your script, application, library or data files.
-
-TOML sections and data types can also be mentioned using the `section-name.data-type-name` format for easier explanation and better explanation writing.
+This example is for simple or advanced software porting, the recipe configuration (`recipe.toml`) example below contains all supported recipe options. Adapt to your script, application, library or data files.
 
 ```toml
 [source]
@@ -281,8 +254,8 @@ script = """ # build.script data type
 insert your script here
 """
 [package]
-version = "1.2.3"
-description = "Human-readable description here, read the [TOML documentation](https://toml.io/en/v1.1.0#string) to know the allowed characters in a data type field"
+version = "x.y.z" # package.version data type
+description = "Human-readable description here" # package.description data type
 dependencies = [ # package.dependencies data type
     "runtime-dependency1",
     "runtime-dependency2",
@@ -344,6 +317,8 @@ dependencies = [
 - `build.dependencies = ["library1",]` : Library recipe name (can be removed if the `build.dependencies` data type is not present)
 - `build.script` : Data type to load the custom commands for compilation and packaging
 - `[package]` : Section for data types that manage the application package
+- `package.version` : Data type to override automatic version detection using Git tag, branch or tarball version. Use it if automatic versioning doesn't work
+- `package.description` : Data type for package description, read the [TOML documentation](https://toml.io/en/v1.1.0#string) to know the allowed characters in a data type field
 - `package.dependencies` : Data type to add tools, interpreters or "data files" recipes to be installed by the package manager or build system installer
 - `package.dependencies = ["runtime-dependency1",]` : Tool, interpreter or data recipe names (can be removed if the `package.dependencies` data type above is not present)
 - `[[optional-packages]]` : Section for optional package configuration
@@ -379,34 +354,11 @@ You can quickly copy and paste this template on each `recipe.toml`, that way you
 
 After the `#TODO:` comment you will write your current porting status.
 
-## Cookbook
-
-The GCC and LLVM compiler frontends on Linux use the Linux target triplet by default, it will create Linux ELF binaries that don't work on Redox because it can't understand them.
-
-Part of this process is to use `glibc` (GNU C Standard Library) which doesn't support Redox system calls. To make the compiler use `relibc` (Redox C Standard Library) Cookbook needs to tell the build system of the application or library to use it, and this is done with environment variables and target/platform flags for the Redox target.
-
-Cookbook have build system templates to avoid custom commands for cross-compilation, but it's not always possible because some build systems or applications aren't standardized or adapted for cross-compilation.
-
-(Build systems have different methods to enable cross-compilation and pass a different C standard library to the compiler, you will need to read their documentation, application/library specific configuration or hack them)
-
-### Cross Compiler
-
-Cookbook uses Rust/GCC forks to do cross-compilation of recipes (applications) with `relibc` to any supported CPU architecture, you can check our cross-compilers on GitLab ([GCC](https://gitlab.redox-os.org/redox-os/gcc), [LLVM](https://gitlab.redox-os.org/redox-os/llvm-project), [Rust](https://gitlab.redox-os.org/redox-os/rust) and their [pre-compiled binaries](https://static.redox-os.org/toolchain/)).
-
-### Cross Compilation
-
-The Cookbook default compilation type is cross-compilation because it reduces the requirements to run applications on Redox and allow us to do Redox development from Linux and other Unix-like systems.
-
-By default Cookbook use the CPU architecture of your host system but you can change it easily on your `.config` file (`ARCH?` environment variable).
-
-- Don't use a hardcoded CPU architecture in the `script` data types of your `recipe.toml`, it breaks cross-compilation when a different CPU architecture is used by the build system.
-- All recipes must use our cross-compilers, a Cookbook template does this automatically but it's not always possible, read the build system configuration of your application/library to find these options or patch the configuration files.
-
 ### Templates
 
 A recipe template is the build system of the application or library supported by Cookbook.
 
-- `template = "cargo"` - Build with Cargo using cross-compilation and static linking (Rust applications with one package in the Cargo workspace).
+- `template = "cargo"` - Build with Cargo using cross-compilation and dynamic linking (Rust applications with one package in the Cargo workspace).
 - `template = "configure"` - Build with GNU Autotools/GNU Make using cross-compilation and dynamic linking.
 - `template = "cmake"` - Build with CMake using cross-compilation and dynamic linking.
 - `template = "meson"` - Build with Meson using cross-compilation and dynamic linking.
@@ -438,19 +390,7 @@ To find the supported Cookbook Bash functions, look the recipes using a `script 
 - Applications using the Meson build system have a `meson.build` file
 - Applications using the Python `pip` build system have a `pyproject.toml` file
 
-### Meta-packages
-
-Meta-packages are packages without any files, just dependencies. Use the following recipe example to create a metapackage:
-
-```toml
-[package]
-dependencies = [
-    "package1",
-    "package2",
-]
-```
-
-## Cookbook - Custom Template
+## Custom Recipe Template
 
 The `custom` template enable the `build.script =` data type to be used, this data type will run any command supported by the [GNU Bash](https://www.gnu.org/software/bash/) shell. The shell script will be wrapped with Bash functions and variables to aid the build script. The wrapper can be found in [this Cookbook source file](https://gitlab.redox-os.org/redox-os/-/blob/master/src/bin/cook.rs).
 
@@ -481,155 +421,6 @@ Each template has a Bash function to be used in the `script` data type when you 
 - `cookbook_python` - Bash function of the `python` template
 - `DYNAMIC_INIT` - Bash function to configure the recipe to be dynamically linked
 - `DYNAMIC_STATIC_INIT` - Bash function to configure the recipe to be both statically and dynamically linked (library recipe only)
-
-### Environment Variables
-
-These variables available in the script:
-
-- `${TARGET}` - Redox compiler triple target (`$ARCH-unknown-redox`)
-- `${GNU_TARGET}` - Redox compiler triple target (GNU variant)
-- `${COOKBOOK_MAKE_JOBS}` - Total CPU threads available
-- `${COOKBOOK_RECIPE}` - Recipe directory.
-- `${COOKBOOK_ROOT}` - The Cookbook directory.
-- `${COOKBOOK_SOURCE}` - The `source` directory at `recipe-name/source` (application source).
-- `${COOKBOOK_SYSROOT}` - The `sysroot` directory at `recipe-name/target/$TARGET/sysroot` (library sources).
-- `${COOKBOOK_BUILD}` - The `build` directory at `recipe-name/target/$TARGET/build` (recipe build system).
-- `${COOKBOOK_STAGE}` - The `stage` directory at `recipe-name/target/$TARGET/stage` (recipe binaries).
-
-- For RISC-V, `${TARGET}` and `${GNU_TARGET}` is `riscv64gc-unknown-redox` and `riscv64-unknown-redox`, usually you want `${TARGET}` unless the script requires a GNU target triple.
-- To get `$ARCH`, you need to add `ARCH="${TARGET%%-*}"` to the beginning of the script.
-
-There are more variables depending on the build script that you are using.
-
-We recommend that you use path environment variables with the `"` symbol to clean any invalid characters (like spaces) on the path, spaces are interpreted as command separators and will break the path.
-
-Example:
-
-```sh
-"${VARIABLE_NAME}"
-```
-
-If you have a directory inside the variable directory you can call it with:
-
-```sh
-"${VARIABLE_NAME}"/directory-name
-```
-Or
-```sh
-"${VARIABLE_NAME}/directory-name"
-```
-
-#### Quick Template
-
-You can quickly copy these environment variables from this section.
-
-```sh
-"${COOKBOOK_SOURCE}/"
-```
-
-```sh
-"${COOKBOOK_BUILD}/"
-```
-
-```sh
-"${COOKBOOK_SYSROOT}/"
-```
-
-```sh
-"${COOKBOOK_STAGE}/"
-```
-
-### Packaging Behavior
-
-Cookbook downloads the recipe sources on the `source` directory (`recipe-name/source`), copies the contents of this directory to the `build` directory (`recipe-name/target/$TARGET/build`), builds the sources and moves the binaries to the `stage` directory (`recipe-name/target/$TARGET/stage`).
-
-If your recipe has library dependencies, it will copy the library source and linker objects to the `sysroot` directory to be used by the `build` directory.
-
-- Moving the application files to the Redox filesystem
-
-The `"${COOKBOOK_STAGE}"/` path is used to specify where the recipe files will be stored in the Redox filesystem, in most cases `/usr/bin` and `/usr/lib`.
-
-You can see path examples for most customized recipes below:
-
-```sh
-"${COOKBOOK_STAGE}"/ # The root of the Redox build system
-"${COOKBOOK_STAGE}"/usr/bin # System-wide executables directory
-"${COOKBOOK_STAGE}"/usr/lib # System-wide shared and static library objects directory
-"${COOKBOOK_STAGE}"/usr/share # System-wide application static data files
-"${COOKBOOK_STAGE}"/etc # System-wide application static configuration files
-```
-
-### Dynamically Linked Applications
-
-The `DYNAMIC_INIT` acts as a marker that indicates the recipe can be
-dynamically linked, it does the following things:
-
-- Automatically sets `LDFLAGS` and `RUSTFLAGS` based on the preferred linkage
-- Change GNU Autotools defaults to emit `*.so` files and do not create `*.a` files. For executables it setup the appropriate `rpath` link so `*.so` files can be discovered and linked.
-
-See the environment variables section under configuration settings for more information.
-
-In most cases if you want to use dynamic linking for a recipe just prepend
-`DYNAMIC_INIT` in the recipe script. Depending on the recipe,
-this *should* suffice. However, sometimes you *may* need to regenerate the GNU Autotools configuration,
-which you can do by invoking the `autotools_recursive_regenerate` helper function (See the examples below).
-This is to make sure the build system uses our `libtool` fork. In other cases, more
-recipe-specific modification may be required.
-
-#### Example
-
-```diff
-# <...snip...>
-
-[build]
-template = "custom"
-script = """
-+DYNAMIC_INIT
-cookbook_configure
-"""
-```
-
-```diff
-# <...snip...>
-[source]
-+script = """
-+autotools_recursive_regenerate
-+"""
-
-[build]
-template = "custom"
-script = """
-+DYNAMIC_INIT
-+cookbook_configure
-"""
-```
-
-Dynamically linked applications depend on shared libraries at runtime. To
-include these libraries, you must add them in the `build.dependencies` data type.
-
-#### Example
-
-```toml
-# <...snip...>
-
-[build]
-dependencies = [
-    "libmpc",
-    "libgmp",
-]
-```
-
-### Troubleshooting
-
-- Why is the dynamic linker (`ld.so`) not finding my library?
-
-Set `LD_DEBUG=all` and re-run the application. It will show you where library objects are
-being found and loaded, as well as the library search paths. You probably
-forgot to add a library in the `build.dependencies` list. You can also use
-`patchelf` on your host or on Redox to display all `DT_NEEDED` entries of an
-object (`patchelf --print-needed <path>`). It is available by default in the
-`desktop` variant.
-
 
 ### GNU Make script
 

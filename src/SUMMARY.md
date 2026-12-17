@@ -103,7 +103,7 @@
   - [Libraries and APIs](./libraries-apis.md)
   - [Coding and Building](./coding-and-building.md)
   - [Including Programs in Redox](./including-programs.md)
-  - [Application Porting](./porting-applications.md)
+  - [Advanced Recipe Usage](./porting-applications.md)
   - [Porting Case Study](./porting-case-study.md)
   - [Continuous Integration](./ci.md)
   - [Performance](./performance.md)

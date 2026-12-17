@@ -203,7 +203,7 @@ The comparison data is stored at: `build/$ARCH/$CONFIG_NAME/acid-output` (newer)
 
 ## Memory Allocation Analysis
 
-The `/scheme/sys/memstat` resource can be used to analyze all system and application memory allocations to ease memory leak investigation and also find memory page space usage optimization opportunities, similar to `/proc/xxx/maps` resource in Linux.
+The `/scheme/sys/memstat` resource show all memory addresses and can be used to analyze system and application memory allocations to ease memory leak investigation and also find memory page space usage optimization opportunities, similar to `/proc/xxx/maps` resource in Linux.
 
 The `PHYS_RSS` is determined from checking if physical pages are available on each page. Large programs like WebKit often do large allocation ahead so the `/scheme/sys/context` information don't look accurate to them. 
 

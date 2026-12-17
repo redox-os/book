@@ -26,8 +26,9 @@ This page covers all troubleshooting methods and tips for our build system.
     - [Verify The Dependency Tree](#verify-the-dependency-tree)
 - [Debug Methods](#debug-methods)
     - [Boot](#boot)
-    - [Applications](#applications)
-    - [Symbols](#symbols)
+    - [System and Applications](#system-and-applications)
+    - [Crash Dump](#crash-dump)
+    - [Rust Backtrace](#rust-backtrace)
 - [Kill A Frozen Redox VM](#kill-a-frozen-redox-vm)
 - [Kernel Panic](#kernel-panic)
     - [QEMU](#qemu)
@@ -467,6 +468,8 @@ cargo tree --target=x86_64-unknown-redox | grep crate-name
 
 ## Debug Methods
 
+Read [this](https://en.wikipedia.org/wiki/Debugging#Techniques) Wikipedia section to learn about or more debugging techniques.
+
 ### Boot
 
 If your boot hangs and the log don't show the reason, you can use the following environment variables to help:
@@ -505,29 +508,21 @@ Press Shift+Up or Shift+Down to scroll the log, if nothing happens probably the 
 
 To disable the environment variables after boot run the `export *_LOG_LEVEL=OFF` command, for example: the `export RELIBC_LOG_LEVEL=OFF` command will disable relibc logging.
 
-### Applications
+### System and Applications
+
+#### Environment Variables
 
 - Use the `LD_DEBUG=all app-name` environment variable and value to show all called dynamically linked libraries on application execution and in what library a dynamically linked application crashed.
 
 - Disable the `no_trace` relibc feature flag (by removing it from the [default](https://gitlab.redox-os.org/redox-os/relibc/-/blob/7b9402783d6de31d3c749472027ce345aaff70fc/Cargo.toml#L82) feature group and run the `make rp.relibc` (if the application is dynamically linked) or `make crp.relibc,app-name` (if the application is statically linked) command to use it) and use the `RELIBC_LOG_LEVEL=trace app-name` environment variable and value to possibly show where a application error and panic (like if you get the `EINVAL` error where it shouldn't be) or hang happens. It's mostly useful for hangs but can also be for crashes, depending on type.
 
-  - If the application is waiting for the last file descriptor shown in relibc log, run `cat /scheme/sys/iostat` for more details.
-
-- Run the `cat /scheme/sys/block` command to know in what kernel function makes the application blocked.
-
-- If you see a unexpected system slowdown when running a application and the `ps` command log don't give a clue, run the `cat /scheme/sys/stat` command to show kernel statistics and know more details.
+#### Logs
 
 - Use the `dmesg` command to read the kernel and userspace daemons log.
-
-- If Orbital hangs you need to verify if the system also froze by pressing Super+F1 to see the boot log or Super+F2 to switch to other `tty`, login as `root` and run `dmesg` to read the system log ("Super" is the key with Windows logo).
 
 - You can start the QEMU with the `make qemu gpu=no` command to easily copy the terminal text.
 
 - You can write to the `/scheme/debug` scheme, which will output on the console, but you must be the `root` user. This is useful if you are debugging a program where you need to use Orbital but still want to capture messages.
-
-- Currently, the build system strips function names and other symbols from programs, as support for symbols is not implemented yet.
-
-- To use GDB add the `gdbserver` recipe in your filesystem configuration, run the `make qemu gdb=yes` command in one shell, start the `gdbserver` program on QEMU and run the `make gdb` command in another shell.
 
 - Use the following command for advanced logging:
 
@@ -535,17 +530,113 @@ To disable the environment variables after boot run the `export *_LOG_LEVEL=OFF`
 make some-command 2>&1 | tee file-name.log
 ```
 
-- Read [this](https://en.wikipedia.org/wiki/Debugging#Techniques) Wikipedia section to learn more/about debugging techniques.
+#### System Resource Stats
 
-### Symbols
+The following system resources provide human-readable information that can be used to help debugging.
 
-You will see the available debug methods for recipes on this section.
+- `cat /scheme/sys/iostat` : Run this command if the application is waiting for the last file descriptor shown in `relibc` tracing log.
+- `cat /scheme/sys/block` : Run this command to know what kernel function makes the application blocked.
+- `cat /scheme/sys/stat` : Run this command to show kernel statistics and know more details, like if you see a unexpected system slowdown when running a application and the `ps` command log don't give a clue, for example.
+
+#### Commands
+
+- If Orbital hangs you need to verify if the system also froze by pressing Super+F1 to see the boot log or Super+F2 to switch to other `tty`, login as `root` and run `dmesg` to read the system log ("Super" is the key with Windows logo).
+
+- To use GDB add the `gdbserver` recipe in your filesystem configuration, run the `make qemu gdb=yes` command in one shell, start the `gdbserver` program on QEMU and run the `make gdb` command in another shell.
+
+### Crash Dump
+
+The crash dump is only shown when a CPU exception (e.g. when a segmentation fault trigger the `SIGSEGV` signal) is unhandled by the system component, library or application. It was designed to load `libc` symbols before the dynamic linker, so bugs in `ld.so` can also be caught.
+
+A `LD_DEBUG=symbols` or `LD_DEBUG=all` environment variable options load debug symbols into memory, debug symbols (`.symtab`) are not loaded by default because it's not part of symbols needed for runtime (`.dynsym`) hence it will make load slightly slower.
+
+The log contain the following information:
+
+- Stack virtual memory address (first hexadecimal value)
+
+- Offset of the memory address either from the function (if function name is shown) or relative to the library (second and third values).
+
+  - The offset of the library can be outbound (like beyond the library size) then it mean the code might be generated on-the-fly (JIT) or (very unlikely) obscured by ASLR or having frame pointer disabled by whoever compiles it.
+
+- If the offset function name is not mangled, the program crashed on private functions and was not loaded with debug symbols (`LD_DEBUG=symbols`) or they were stripped. Neither `procmgr` or `relibc` were programmed to read a ELF file while crashing (due to soundness and security reasons).
+
+- You can get the function name using the `addr2line` tool even if the symbol name was not loaded, assuming your library or application is unstripped.
+
+- You can also use the `objdump` tool to view the Assembly code around the crashed code, but generally this should be paired with a kernel registers dump to be useful.
+
+#### Tips
+
+- If compiling from source, do note that just showing the memory addresses where the system component, library or application crashed aren't useful. The crash should be reproduced with the `LD_DEBUG=symbols` environment variable value to get a meaningful stack trace, sometimes it's not enough and require the submission of the full binary (e.g. to see Assembly code). The rule of thumb is to do some effort to obtain useful context around the crash because only you have the full binary.
+
+- If the tested system component, library or application are running in real hardware, the usage of packages and daily images built by the Redox package server (remote/pre-built packages) is highly recommended to ease the debugging from other developers, and also update packages diligently to match current package state. Then if a crash happen, run the `pkg info package-name` command, if the package hash matches the current remote package file in Redox package server, debugging that crash will be way easier (as whoever debugging that also happen to get the same binary to inspect).
+
+- Use [rustfilt](https://crates.io/crates/rustfilt) to demangle symbols, a [web-based version](https://cxxfilt.com/) is also available
+
+#### Examples
+
+- `relibc` crash with `LD_DEBUG=symbols` disabled
+
+```
+[ProcMgr] CRASH DUMP: pid=86 (/usr/bin/ls) sig=11 fault=0x26a0000
+  #0  0x00000000010c4e39 [/lib/libc.so.6] memcpy + 0x59
+  #1  0x0000000001026b2c [/lib/libc.so.6] + 0x14bb2c
+  #2  0x000000000103fea3 [/lib/libc.so.6] + 0x164ea3
+  #3  0x00000000010406c7 [/lib/libc.so.6] + 0x1656c7
+  #4  0x00000000010406c7 [/lib/libc.so.6] + 0x1656c7
+  #5  0x000000000103cada [/lib/libc.so.6] + 0x161ada
+  #6  0x000000000103e661 [/lib/libc.so.6] + 0x163661
+  #7  0x00000000010d26aa [/lib/libc.so.6] relibc_ld_so_start + 0x1859
+  #8  0x0000000000f2d635 [/lib/libc.so.6] _start + 0x1c
+  #9  0x00000000012730d3 [/lib/libc.so.6] + 0x3980d3
+```
+
+- Same `relibc` crash of above but with `LD_DEBUG=symbols` enabled
+
+```
+[ProcMgr] CRASH DUMP: pid=77 (/usr/bin/ls) sig=11 fault=0x29db000
+  #0  0x00000000010c4e39 [/lib/libc.so.6] memcpy + 0x59
+  #1  0x0000000001026b2c [/lib/libc.so.6] _RNvMs8_NtNtCsgKGMIT2hJR2_6relibc5ld_so3dsoNtB5_3DSO3new + 0x9fb
+  #2  0x000000000103fea3 [/lib/libc.so.6] _RNvMs4_NtNtCsgKGMIT2hJR2_6relibc5ld_so6linkerNtB5_6Linker22load_objects_recursive + 0x632
+  #3  0x00000000010406c7 [/lib/libc.so.6] _RNvMs4_NtNtCsgKGMIT2hJR2_6relibc5ld_so6linkerNtB5_6Linker22load_objects_recursive + 0xe56
+  #4  0x000000000103cada [/lib/libc.so.6] _RNvMs4_NtNtCsgKGMIT2hJR2_6relibc5ld_so6linkerNtB5_6Linker11load_object.llvm.5136245801233023369 + 0x119
+  #5  0x000000000103e661 [/lib/libc.so.6] _RNvMs4_NtNtCsgKGMIT2hJR2_6relibc5ld_so6linkerNtB5_6Linker12load_program + 0x30
+  #6  0x00000000010d26aa [/lib/libc.so.6] relibc_ld_so_start + 0x1859
+  #7  0x0000000000f2d635 [/lib/libc.so.6] _start + 0x1c
+  #8  0x00000000012730e4 [/lib/libc.so.6] + 0x3980e4
+```
+
+- Ion crash with `LD_DEBUG=symbols` enabled and Ion being only `--strip-debug`
+
+```
+[ProcMgr] CRASH DUMP: pid=80 (/usr/bin/ion) sig=4 fault=0x0
+  #0  0x0000000000499330 [/lib/libc.so.6] abort + 0x90
+  #1  0x0000000000021dca [/usr/bin/ion] _RNvNtNtNtCs2ZfetlPuf8F_3std3sys3pal4unix14abort_internal + 0x9
+  #2  0x0000000000021779 [/usr/bin/ion] _RNvNtCs2ZfetlPuf8F_3std7process5abort + 0x8
+  #3  0x0000000000022039 [/usr/bin/ion] _RNvCsjcV3QP8sCdN_7___rustc12___rust_abort + 0x8
+  #4  0x000000000001b939 [/usr/bin/ion] _RNvCsjcV3QP8sCdN_7___rustc18___rust_start_panic + 0x8
+  #5  0x0000000000021789 [/usr/bin/ion] _RNvCsjcV3QP8sCdN_7___rustc10rust_panic + 0x8
+  #6  0x0000000000217b4b [/usr/bin/ion] _RNvNtCs2ZfetlPuf8F_3std9panicking15panic_with_hook + 0x1d8
+  #7  0x000000000021bd71 [/usr/bin/ion] _RNCNvNtCs2ZfetlPuf8F_3std9panicking13panic_handler0B5_ + 0x40
+  #8  0x000000000021bd2c [/usr/bin/ion] _RNvCsjcV3QP8sCdN_7___rustc17rust_begin_unwind + 0x1b
+  #9  0x0000000000017ffb [/usr/bin/ion] _RNvNtCsg64v8NJwIV0_4core9panicking9panic_fmt + 0x2a
+  #10 0x000000000022689d [/usr/bin/ion] _RNvNtNtCs2ZfetlPuf8F_3std2io5stdio7__eprint + 0xfc
+  #11 0x0000000000098be0 [/usr/bin/ion] _RINvMNtCsgkGuIPoNLlE_3ion6binaryNtB3_16InteractiveShell4execNCNvB2_19execute_interactive0EB5_ + 0x2cef
+  #12 0x0000000000095caa [/usr/bin/ion] _RNvMNtCsgkGuIPoNLlE_3ion6binaryNtB2_16InteractiveShell19execute_interactive + 0x15d9
+  #13 0x00000000000cce56 [/usr/bin/ion] _RNvCsgkGuIPoNLlE_3ion4main + 0x26f5
+  #14 0x00000000000d1a00 [/usr/bin/ion] main + 0x17f
+  #15 0x00000000004a00a5 [/lib/libc.so.6] relibc_start_v1 + 0x4f4
+  #16 0x0000000000023501 [/usr/bin/ion] relibc_crt0 + 0x10
+  #17 0x00000000000234dc [/usr/bin/ion] _start + 0x27
+  #18 0x0000000000640119 [/lib/libc.so.6] + 0x398119
+```
+
+#### Symbols
+
+This section explain how to enable and configure debug symbols in recipes.
 
 - If you change the recipe build mode (`release` to `debug` or the opposite) while debugging, don't forget to rebuild with `make cr.recipe-name` because the build system may not detect the changes.
 
 - `REPO_DEBUG` - This environment variable will build the recipe binaries with assertions, checking and symbols.
-
-(Debugging with symbols inside of Redox is not supported yet)
 
 To enable them you can use the following commands or scripts:
 
@@ -581,7 +672,7 @@ COOKBOOK_NOSTRIP=true
 """
 ```
 
-#### Rust Backtrace
+### Rust Backtrace
 
 A backtrace helps you to detect bugs that happen with unexpected input parameters, and allow you to trace back through the callers to see where the bad data is coming from.
 
