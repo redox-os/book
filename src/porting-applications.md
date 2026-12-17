@@ -281,6 +281,8 @@ script = """ # build.script data type
 insert your script here
 """
 [package]
+version = "1.2.3"
+description = "Human-readable description here, read the [TOML documentation](https://toml.io/en/v1.1.0#string) to know the allowed characters in a data type field"
 dependencies = [ # package.dependencies data type
     "runtime-dependency1",
     "runtime-dependency2",
