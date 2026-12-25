@@ -34,9 +34,6 @@ The build system downloads and creates several files that you may want to know a
 
 ## Context
 
--  is the environment variable for a CPU architecture directory
-- `$TARGET` is the environment variable for CPU-specific recipe binaries
-
 ### Global Environment Variables
 
 - `$(BUILD)` - Represents the `build` directory.
