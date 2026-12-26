@@ -34,16 +34,13 @@ The build system downloads and creates several files that you may want to know a
 
 ## Context
 
--  is the environment variable for a CPU architecture directory
-- `$TARGET` is the environment variable for CPU-specific recipe binaries
-
 ### Global Environment Variables
 
 - `$(BUILD)` - Represents the `build` directory.
 - `$(ARCH)` - Represents the CPU architecture directory at `build`, `$ARCH` is used in path examples
 - `$BOARD` is the single-board computer model directory
-- `${TARGET}` - Represents the platform target (compiler triple) directory at `recipes/recipe/target` directory
-- `$(CONFIG_NAME)` - Represents your filesystem configuration directory at `build/$ARCH`
+- `${TARGET}` - Represents the platform target (compiler triple) directory at `recipes/recipe/target`, `$TARGET` is used in path examples
+- `$(CONFIG_NAME)` - Represents your filesystem configuration file at `config` directory and its files at `build/$ARCH`
 
 We recommend that you use these variables with the `"` symbol to clean any spaces on the path, spaces are interpreted as command separators and will break the commands.
 
